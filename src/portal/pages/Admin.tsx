@@ -20,6 +20,7 @@ import { ProductsPanel } from "@/portal/components/ProductsPanel";
 import { AdminTicketsPanel } from "@/portal/components/AdminTicketsPanel";
 import { MailServerSettingsPanel } from "@/portal/components/MailServerSettingsPanel";
 import { AdminAzureAdPanel } from "@/portal/components/AdminAzureAdPanel";
+import { AdminWatchguardPanel } from "@/portal/components/AdminWatchguardPanel";
 import { UserRolesPanel } from "@/portal/components/UserRolesPanel";
 import { AiAssistantSettingsPanel } from "@/portal/components/AiAssistantSettingsPanel";
 import { SharePointSettingsPanel } from "@/portal/components/SharePointSettingsPanel";
@@ -246,6 +247,7 @@ export default function Admin() {
           <TabsTrigger value="softone"><Plug className="mr-1.5 h-3.5 w-3.5" />SoftOne ERP</TabsTrigger>
           <TabsTrigger value="mail"><Mail className="mr-1.5 h-3.5 w-3.5" />Mail Server</TabsTrigger>
           <TabsTrigger value="azure"><Cloud className="mr-1.5 h-3.5 w-3.5" />Tenant / Azure AD</TabsTrigger>
+          <TabsTrigger value="watchguard"><ShieldCheck className="mr-1.5 h-3.5 w-3.5" />WatchGuard</TabsTrigger>
           <TabsTrigger value="sharepoint"><FolderKanban className="mr-1.5 h-3.5 w-3.5" />SharePoint</TabsTrigger>
           <TabsTrigger value="ai"><Sparkles className="mr-1.5 h-3.5 w-3.5" />AI Bot</TabsTrigger>
           <TabsTrigger value="howto">Οδηγός</TabsTrigger>
@@ -367,6 +369,10 @@ export default function Admin() {
 
         <TabsContent value="azure" className="mt-4">
           <AdminAzureAdPanel />
+        </TabsContent>
+
+        <TabsContent value="watchguard" className="mt-4">
+          <AdminWatchguardPanel />
         </TabsContent>
 
         <TabsContent value="sharepoint" className="mt-4">

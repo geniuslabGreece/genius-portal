@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAuth } from "@/portal/auth/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import AzureAdPanel from "@/portal/components/AzureAdPanel";
+import WatchguardPanel from "@/portal/components/WatchguardPanel";
 
 /**
  * OrgAdmin: Διαχείριση οργανισμού για customer_admin.
@@ -93,7 +94,12 @@ export default function OrgAdmin() {
       {isLoading ? (
         <Card className="p-8 text-center text-sm text-muted-foreground">Φόρτωση…</Card>
       ) : selectedId ? (
-        <AzureAdPanel customerId={selectedId} />
+        <div className="space-y-6">
+          <AzureAdPanel customerId={selectedId} />
+          <Card className="p-6">
+            <WatchguardPanel customerId={selectedId} embedded />
+          </Card>
+        </div>
       ) : (
         <Card className="p-8 text-center text-sm text-muted-foreground">
           Επιλέξτε εταιρεία για να συνεχίσετε.

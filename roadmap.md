@@ -8,3 +8,8 @@
 - [x] Check Google/Microsoft login and registration return paths and fix identified defects.
 - [x] Add separate VM MCP issuer configuration, staging instructions and automated checks.
 - [ ] Verify agent connection on the real VM (blocked: API health and OAuth discovery return HTTP 502).
+
+# WatchGuard Cloud onboarding
+- [ ] Show the customer-scoped WatchGuard credential form immediately after explicit login.
+- [ ] Add the WatchGuard connection panel to organization and portal administration.
+- [ ] Deploy and test the connection function; real WatchGuard authentication requires the user's private credentials.

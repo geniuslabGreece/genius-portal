@@ -37,6 +37,7 @@ import {
   countActiveByCategory,
 } from "@/portal/data/hooks";
 import { Category } from "@/portal/data/types";
+import WatchguardOnboarding from "@/portal/components/WatchguardOnboarding";
 
 const navItems: Array<{
   to: string;
@@ -88,6 +89,7 @@ export default function PortalLayout() {
 
   return (
     <div className="min-h-screen bg-secondary/40">
+      <WatchguardOnboarding />
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-16 items-center gap-4 px-4 md:px-6">
           <button onClick={() => navigate("/portal")} className="flex items-center gap-3">

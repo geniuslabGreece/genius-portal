@@ -22,6 +22,7 @@ import { useContracts, useProducts } from "@/portal/data/hooks";
 import { Category, Customer, Contract, contractStatus, daysUntil } from "@/portal/data/types";
 import { UserAssignmentTable } from "@/portal/components/UserAssignmentTable";
 import AzureAdPanel from "@/portal/components/AzureAdPanel";
+import WatchguardPanel from "@/portal/components/WatchguardPanel";
 
 // ─────────────────────────────────────────────────────────────
 // Types & helpers
@@ -395,6 +396,13 @@ export default function CustomerContracts() {
           </div>
           <AzureAdPanel customerId={customerId} />
         </div>
+      )}
+
+      {/* WatchGuard Cloud integration */}
+      {customerId && (
+        <Card className="p-6">
+          <WatchguardPanel customerId={customerId} />
+        </Card>
       )}
 
       {/* CRUD Dialog */}

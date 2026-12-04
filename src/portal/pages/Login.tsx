@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/portal/auth/AuthContext";
 import { Helmet } from "react-helmet-async";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { requestWatchguardOnboarding } from "@/lib/watchguard-onboarding";
 
 const GoogleIcon = () => (
   <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden>
@@ -77,6 +78,7 @@ export default function Login() {
 
   const startOAuth = async (provider: OAuthProvider) => {
     setBusy(provider);
+    requestWatchguardOnboarding();
     const result = await signInWithProvider(provider, `${window.location.origin}/login`);
     if (result.error) {
       toast.error(`Αποτυχία σύνδεσης με ${providerLabel[provider]}`, {
@@ -127,6 +129,7 @@ export default function Login() {
       setBusy(null);
       return;
     }
+    requestWatchguardOnboarding();
     const target = getTarget();
     sessionStorage.removeItem(POST_LOGIN_KEY);
     navigate(target);
