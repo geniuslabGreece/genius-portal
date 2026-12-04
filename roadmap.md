@@ -10,6 +10,7 @@
 - [ ] Verify agent connection on the real VM (blocked: API health and OAuth discovery return HTTP 502).
 
 # WatchGuard Cloud onboarding
-- [ ] Show the customer-scoped WatchGuard credential form immediately after explicit login.
-- [ ] Add the WatchGuard connection panel to organization and portal administration.
-- [ ] Deploy and test the connection function; real WatchGuard authentication requires the user's private credentials.
+- [x] Show the customer-scoped WatchGuard credential form immediately after explicit login, with a skip option.
+- [x] Add the WatchGuard connection panel to organization and portal administration.
+- [x] Deploy the connection function and test skip, encrypted save and admin read-back with a temporary customer.
+- [ ] Verify real WatchGuard authentication (blocked: the user's private Access ID password and API Key must be entered in the portal).
