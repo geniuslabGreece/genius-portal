@@ -14,3 +14,8 @@
 - [x] Add the WatchGuard connection panel to organization and portal administration.
 - [x] Deploy the connection function and test skip, encrypted save and admin read-back with a temporary customer.
 - [ ] Verify real WatchGuard authentication (blocked: the user's private Access ID password and API Key must be entered in the portal).
+
+# WatchGuard devices by company
+- [x] Add an Admin view of real WatchGuard devices and IP addresses using each company's encrypted connection.
+- [x] Test device response handling and the signed-in Admin flow, including fixture-only device rendering, IP search and refresh.
+- [ ] Verify live WatchGuard device retrieval (blocked: a valid company connection and WatchGuard Account ID must be entered in the portal).

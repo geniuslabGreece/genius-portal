@@ -21,6 +21,7 @@ import { AdminTicketsPanel } from "@/portal/components/AdminTicketsPanel";
 import { MailServerSettingsPanel } from "@/portal/components/MailServerSettingsPanel";
 import { AdminAzureAdPanel } from "@/portal/components/AdminAzureAdPanel";
 import { AdminWatchguardPanel } from "@/portal/components/AdminWatchguardPanel";
+import { AdminWatchguardDevices } from "@/portal/components/AdminWatchguardDevices";
 import { UserRolesPanel } from "@/portal/components/UserRolesPanel";
 import { AiAssistantSettingsPanel } from "@/portal/components/AiAssistantSettingsPanel";
 import { SharePointSettingsPanel } from "@/portal/components/SharePointSettingsPanel";
@@ -248,6 +249,7 @@ export default function Admin() {
           <TabsTrigger value="mail"><Mail className="mr-1.5 h-3.5 w-3.5" />Mail Server</TabsTrigger>
           <TabsTrigger value="azure"><Cloud className="mr-1.5 h-3.5 w-3.5" />Tenant / Azure AD</TabsTrigger>
           <TabsTrigger value="watchguard"><ShieldCheck className="mr-1.5 h-3.5 w-3.5" />WatchGuard</TabsTrigger>
+          <TabsTrigger value="watchguard-devices"><ShieldCheck className="mr-1.5 h-3.5 w-3.5" />Συσκευές WatchGuard</TabsTrigger>
           <TabsTrigger value="sharepoint"><FolderKanban className="mr-1.5 h-3.5 w-3.5" />SharePoint</TabsTrigger>
           <TabsTrigger value="ai"><Sparkles className="mr-1.5 h-3.5 w-3.5" />AI Bot</TabsTrigger>
           <TabsTrigger value="howto">Οδηγός</TabsTrigger>
@@ -373,6 +375,9 @@ export default function Admin() {
 
         <TabsContent value="watchguard" className="mt-4">
           <AdminWatchguardPanel />
+        </TabsContent>
+        <TabsContent value="watchguard-devices" className="mt-4">
+          <AdminWatchguardDevices />
         </TabsContent>
 
         <TabsContent value="sharepoint" className="mt-4">

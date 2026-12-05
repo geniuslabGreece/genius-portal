@@ -2,14 +2,16 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { canManageWatchguard, watchguardUrls } from './policy.ts';
+import { deviceEndpoint, parseDevices } from './devices.ts';
 
 const schema = z.object({
-  customer_id: z.string().uuid(), action: z.enum(['load', 'save', 'test', 'delete']),
+  customer_id: z.string().uuid(), action: z.enum(['load', 'save', 'test', 'delete', 'devices']),
   region: z.enum(['deu', 'usa', 'jpn']).optional(),
   credentials: z.object({
     access_id: z.string().trim().regex(/^[A-Za-z0-9_-]{1,200}$/),
     password: z.string().min(1).max(1024), api_key: z.string().trim().min(1).max(2048),
     audience: z.string().trim().regex(/^[A-Za-z0-9_-]{0,200}$/).default(''),
+    account_id: z.string().trim().regex(/^[A-Za-z0-9_-]{0,200}$/).default(''),
     mode: z.enum(['read_only', 'read_write']),
   }).strict().optional(),
 }).strict();
@@ -66,9 +68,13 @@ Deno.serve(async req => {
     }
     const { data: settings, error } = await db.from('customer_watchguard_settings').select('*').eq('customer_id', body.customer_id).maybeSingle();
     if (error) throw error;
-    if (body.action === 'load') return reply({ configured: Boolean(settings), region: settings?.region ?? 'deu', last_test_at: settings?.last_test_at, last_test_ok: settings?.last_test_ok });
+    if (body.action === 'load') {
+      const saved = settings ? await decrypt(settings.credentials_enc) : null;
+      return reply({ configured: Boolean(settings), region: settings?.region ?? 'deu', account_id: saved?.account_id ?? '', last_test_at: settings?.last_test_at, last_test_ok: settings?.last_test_ok });
+    }
     if (!settings) return reply({ error: 'Αποθηκεύστε πρώτα τη σύνδεση.' }, 400);
     const c = await decrypt(settings.credentials_enc);
+    if (body.action === 'devices' && !c.account_id) return reply({ error: 'Συμπληρώστε το Account ID της εταιρείας στις ρυθμίσεις WatchGuard και αποθηκεύστε ξανά τη σύνδεση.' }, 400);
     const urls = watchguardUrls(settings.region);
     const form = new URLSearchParams({ grant_type: 'client_credentials', scope: 'api-access' });
     if (c.audience) form.set('audience', c.audience);
@@ -77,6 +83,19 @@ Deno.serve(async req => {
     const ok = result.ok && typeof token.access_token === 'string';
     const { error: updateError } = await db.from('customer_watchguard_settings').update({ last_test_at: new Date().toISOString(), last_test_ok: ok }).eq('customer_id', body.customer_id);
     if (updateError) throw updateError;
+    if (body.action === 'devices') {
+      if (!ok) return reply({ error: `Αποτυχία ταυτοποίησης WatchGuard (HTTP ${result.status}). Ελέγξτε τα στοιχεία σύνδεσης.` }, 502);
+      const response = await fetch(deviceEndpoint(urls.base, c.account_id), {
+        headers: { Authorization: `Bearer ${token.access_token}`, 'WatchGuard-API-Key': c.api_key, Accept: 'application/json', 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) return reply({ error: `Το WatchGuard δεν επέτρεψε την ανάκτηση συσκευών (HTTP ${response.status}). Ελέγξτε API Key, Account ID και πρόσβαση στον λογαριασμό.` }, 502);
+      try {
+        return reply({ devices: parseDevices(await response.json()), fetched_at: new Date().toISOString() });
+      } catch {
+        return reply({ error: 'Η απάντηση συσκευών από το WatchGuard δεν έχει την αναμενόμενη μορφή.' }, 502);
+      }
+    }
     return reply({ ok, message: ok ? 'Επιτυχής έλεγχος Access ID και κωδικού. Το API Key δεν ελέγχθηκε σε endpoint προϊόντος.' : `Αποτυχία ταυτοποίησης WatchGuard (HTTP ${result.status}). Ελέγξτε Access ID, κωδικό και περιοχή.` });
   } catch {
     return reply({ error: 'Ο έλεγχος δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση και τη ρύθμιση κρυπτογράφησης.' }, 500);

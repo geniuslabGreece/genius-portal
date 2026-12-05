@@ -27,6 +27,7 @@ function Connection({ customerId, embedded, onSaved }: WatchguardPanelProps) {
   const [password, setPassword] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [audience, setAudience] = useState("");
+  const [accountId, setAccountId] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState("");
 
@@ -46,6 +47,7 @@ function Connection({ customerId, embedded, onSaved }: WatchguardPanelProps) {
     queryFn: async () => {
       const settings = await invoke("load");
       setRegion(settings.region);
+      setAccountId(settings.account_id ?? "");
       return settings;
     },
   });
@@ -65,6 +67,7 @@ function Connection({ customerId, embedded, onSaved }: WatchguardPanelProps) {
           password,
           api_key: apiKey.trim(),
           audience: audience.trim(),
+          account_id: accountId.trim(),
           mode,
         },
       } : {});
@@ -136,6 +139,10 @@ function Connection({ customerId, embedded, onSaved }: WatchguardPanelProps) {
           <div className="space-y-2">
             <Label htmlFor={`${prefix}-key`}>API Key</Label>
             <Input id={`${prefix}-key`} type="password" autoComplete="new-password" value={apiKey} onChange={(event) => setApiKey(event.target.value)} maxLength={2048} required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor={`${prefix}-account`}>WatchGuard Account ID</Label>
+            <Input id={`${prefix}-account`} value={accountId} onChange={(event) => setAccountId(event.target.value)} maxLength={200} placeholder="ACC-… / WGC-…" />
           </div>
           <div className="space-y-2">
             <Label htmlFor={`${prefix}-audience`}>Audience λογαριασμού (προαιρετικό)</Label>
