@@ -24,6 +24,7 @@ import { AdminWatchguardPanel } from "@/portal/components/AdminWatchguardPanel";
 import { AdminWatchguardDevices } from "@/portal/components/AdminWatchguardDevices";
 import { UserRolesPanel } from "@/portal/components/UserRolesPanel";
 import { AiAssistantSettingsPanel } from "@/portal/components/AiAssistantSettingsPanel";
+import { McpConnectionPanel } from "@/portal/components/McpConnectionPanel";
 import { SharePointSettingsPanel } from "@/portal/components/SharePointSettingsPanel";
 import { CustomerDomainsEditor, type DomainRow } from "@/portal/components/CustomerDomainsEditor";
 
@@ -252,6 +253,7 @@ export default function Admin() {
           <TabsTrigger value="watchguard-devices"><ShieldCheck className="mr-1.5 h-3.5 w-3.5" />Συσκευές WatchGuard</TabsTrigger>
           <TabsTrigger value="sharepoint"><FolderKanban className="mr-1.5 h-3.5 w-3.5" />SharePoint</TabsTrigger>
           <TabsTrigger value="ai"><Sparkles className="mr-1.5 h-3.5 w-3.5" />AI Bot</TabsTrigger>
+          <TabsTrigger value="mcp"><Plug className="mr-1.5 h-3.5 w-3.5" />MCP Server</TabsTrigger>
           <TabsTrigger value="howto">Οδηγός</TabsTrigger>
         </TabsList>
 
@@ -388,6 +390,10 @@ export default function Admin() {
           <AiAssistantSettingsPanel />
         </TabsContent>
 
+
+        <TabsContent value="mcp" className="mt-4">
+          <McpConnectionPanel />
+        </TabsContent>
 
         <TabsContent value="howto" className="mt-4">
           <Card className="p-6 text-sm leading-relaxed text-foreground space-y-4">
