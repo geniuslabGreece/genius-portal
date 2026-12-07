@@ -9,6 +9,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/portal/auth/AuthContext";
+import { useAllCustomers } from "@/portal/data/hooks";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const STORAGE_KEY = "portal:assistant:messages:v1";
 const FN_URL = `${import.meta.env.VITE_SUPABASE_URL.replace(/\/$/, "")}/functions/v1/ai-assistant`;
@@ -35,6 +38,12 @@ export default function Assistant() {
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  const { isAdmin, profile } = useAuth();
+  const needsCompany = isAdmin && !profile?.customer_id;
+  const { data: customers = [] } = useAllCustomers();
+  const [companyId, setCompanyId] = useState<string>("");
+  const companyRef = useRef(companyId);
+  companyRef.current = companyId;
 
   // Custom fetch that injects the Supabase JWT for streaming POSTs.
   const transport = new DefaultChatTransport({
@@ -43,7 +52,11 @@ export default function Assistant() {
       const { data: { session } } = await supabase.auth.getSession();
       const headers = new Headers(init?.headers);
       if (session?.access_token) headers.set("Authorization", `Bearer ${session.access_token}`);
-      return fetch(url, { ...init, headers });
+      let reqBody = init?.body;
+      if (companyRef.current && typeof reqBody === "string") {
+        try { reqBody = JSON.stringify({ ...JSON.parse(reqBody), customerId: companyRef.current }); } catch { /* keep */ }
+      }
+      return fetch(url, { ...init, headers, body: reqBody });
     },
   });
 
@@ -70,7 +83,7 @@ export default function Assistant() {
 
   const onSend = async (text?: string) => {
     const t = (text ?? input).trim();
-    if (!t || isLoading) return;
+    if (!t || isLoading || (needsCompany && !companyId)) return;
     setInput("");
     await sendMessage({ text: t });
   };
@@ -94,13 +107,28 @@ export default function Assistant() {
             </p>
           </div>
         </div>
+        <div className="flex items-center gap-2">
+        {needsCompany && (
+          <Select value={companyId} onValueChange={(v) => { setCompanyId(v); setMessages([]); }}>
+            <SelectTrigger className="w-64" aria-label="Εταιρεία">
+              <SelectValue placeholder="Επιλέξτε εταιρεία" />
+            </SelectTrigger>
+            <SelectContent>
+              {customers.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        )}
         {messages.length > 0 && (
           <Button variant="outline" size="sm" onClick={clearChat}>
             <Trash2 className="h-4 w-4" />
             Καθαρισμός
           </Button>
         )}
+        </div>
       </header>
+      {needsCompany && !companyId && (
+        <p className="text-sm text-muted-foreground">Ως διαχειριστής, επιλέξτε πρώτα την εταιρεία για την οποία θέλετε να ρωτήσετε.</p>
+      )}
 
       <Card className="flex h-[calc(100vh-260px)] min-h-[480px] flex-col overflow-hidden">
         <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-6">

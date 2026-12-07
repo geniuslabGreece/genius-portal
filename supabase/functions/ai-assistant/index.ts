@@ -99,10 +99,19 @@ Deno.serve(async (req) => {
       .select("customer_id, full_name, email")
       .eq("id", user.id)
       .maybeSingle();
-    const customerId = profile?.customer_id as string | null;
+    const body = (await req.json()) as { messages: UIMessage[]; customerId?: unknown };
+    let customerId = profile?.customer_id as string | null;
+    // Portal admins have no company of their own: they pick one explicitly (role verified server-side).
+    const requested = typeof body?.customerId === "string" && /^[0-9a-f-]{36}$/i.test(body.customerId)
+      ? body.customerId : null;
+    if (requested) {
+      const { data: isAdm } = await admin.rpc("is_admin", { _user_id: user.id });
+      const { data: hasAccess } = await admin.rpc("user_has_customer_access", { _user_id: user.id, _customer_id: requested });
+      if (isAdm === true || hasAccess === true) customerId = requested;
+    }
     if (!customerId) {
       return new Response(
-        JSON.stringify({ error: "Δεν έχετε ανατεθεί σε εταιρεία. Επικοινωνήστε με τον διαχειριστή." }),
+        JSON.stringify({ error: "Επιλέξτε εταιρεία για να ξεκινήσει ο AI Σύμβουλος." }),
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
@@ -144,7 +153,6 @@ Deno.serve(async (req) => {
       : ["getMyContracts", "getMyDevices", "getMyLicenses", "getCopilotUsage", "getMyTickets"];
     const extraContext: string | null = settings?.extra_context || null;
 
-    const body = (await req.json()) as { messages: UIMessage[] };
     if (!Array.isArray(body.messages)) {
       return new Response("Messages required", { status: 400, headers: corsHeaders });
     }
