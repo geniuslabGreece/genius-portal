@@ -604,8 +604,11 @@ export type Database = {
           account_manager_name: string | null
           account_manager_phone: string | null
           address: string | null
+          company_details_completed_at: string | null
           created_at: string
           email: string | null
+          erp_name: string | null
+          erp_serial_number: string | null
           id: string
           name: string
           notes: string | null
@@ -613,8 +616,10 @@ export type Database = {
           sharepoint_customer_id: number | null
           softone_id: string | null
           status: string
+          tax_office: string | null
           updated_at: string
           vat_number: string | null
+          watchguard_number: string | null
         }
         ComputedFields: never
         Insert: {
@@ -622,8 +627,11 @@ export type Database = {
           account_manager_name?: string | null
           account_manager_phone?: string | null
           address?: string | null
+          company_details_completed_at?: string | null
           created_at?: string
           email?: string | null
+          erp_name?: string | null
+          erp_serial_number?: string | null
           id?: string
           name: string
           notes?: string | null
@@ -631,16 +639,21 @@ export type Database = {
           sharepoint_customer_id?: number | null
           softone_id?: string | null
           status?: string
+          tax_office?: string | null
           updated_at?: string
           vat_number?: string | null
+          watchguard_number?: string | null
         }
         Update: {
           account_manager_email?: string | null
           account_manager_name?: string | null
           account_manager_phone?: string | null
           address?: string | null
+          company_details_completed_at?: string | null
           created_at?: string
           email?: string | null
+          erp_name?: string | null
+          erp_serial_number?: string | null
           id?: string
           name?: string
           notes?: string | null
@@ -648,8 +661,10 @@ export type Database = {
           sharepoint_customer_id?: number | null
           softone_id?: string | null
           status?: string
+          tax_office?: string | null
           updated_at?: string
           vat_number?: string | null
+          watchguard_number?: string | null
         }
         Relationships: []
       }
@@ -1208,6 +1223,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_company_registration: {
+        Args: { _customer_id?: string; _details: Json }
+        Returns: string
+      }
       current_user_customer_id: {
         Args: Record<PropertyKey, never>
         Returns: string

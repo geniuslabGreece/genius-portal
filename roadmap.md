@@ -20,3 +20,7 @@
 - [x] Add an Admin view of real WatchGuard devices and IP addresses using each company's encrypted connection.
 - [x] Test device response handling and the signed-in Admin flow, including fixture-only device rendering, IP search and refresh.
 - [ ] Verify live WatchGuard device retrieval (blocked: a valid company connection and WatchGuard Account ID must be entered in the portal).
+# Company registration and customer cleanup
+- [ ] Keep only the five requested companies (blocked until gastarde/davou are identified; verify exact deletion scope first).
+- [ ] Add verified corporate-domain company registration and mandatory company details, with optional ERP/serial/WatchGuard number.
+- [ ] Preserve internal SoftOne synchronization and verify onboarding rules and signed-in save/read-back.

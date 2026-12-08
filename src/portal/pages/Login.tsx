@@ -12,6 +12,7 @@ import { useAuth } from "@/portal/auth/AuthContext";
 import { Helmet } from "react-helmet-async";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { requestWatchguardOnboarding } from "@/lib/watchguard-onboarding";
+import { corporateEmail } from "@/lib/company-registration";
 
 const GoogleIcon = () => (
   <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden>
@@ -101,6 +102,11 @@ export default function Login() {
     setBusy("email");
 
     if (mode === "signup") {
+      if (!corporateEmail(email)) {
+        toast.error("Χρησιμοποιήστε email του εταιρικού σας domain.");
+        setBusy(null);
+        return;
+      }
       const { error } = await supabase.auth.signUp({
         email,
         password,

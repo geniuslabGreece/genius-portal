@@ -38,6 +38,7 @@ import {
 } from "@/portal/data/hooks";
 import { Category } from "@/portal/data/types";
 import WatchguardOnboarding from "@/portal/components/WatchguardOnboarding";
+import CompanyRegistrationGate from "@/portal/components/CompanyRegistrationGate";
 
 const navItems: Array<{
   to: string;
@@ -88,6 +89,7 @@ export default function PortalLayout() {
   };
 
   return (
+    <CompanyRegistrationGate>
     <div className="min-h-screen bg-secondary/40">
       <WatchguardOnboarding />
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -255,5 +257,6 @@ export default function PortalLayout() {
         </main>
       </div>
     </div>
+    </CompanyRegistrationGate>
   );
 }

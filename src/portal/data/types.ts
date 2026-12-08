@@ -37,6 +37,11 @@ export interface Customer {
   email: string | null;
   phone: string | null;
   address: string | null;
+  tax_office?: string | null;
+  erp_name?: string | null;
+  erp_serial_number?: string | null;
+  watchguard_number?: string | null;
+  company_details_completed_at?: string | null;
   account_manager_name: string | null;
   account_manager_email: string | null;
   account_manager_phone: string | null;

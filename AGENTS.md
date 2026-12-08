@@ -9,3 +9,5 @@
 - Canonicalize local authentication return paths once and wait for session hydration before navigation; this preserves consent across login and registration without external redirects.
 - Fetch WatchGuard devices through the customer-authorized connection function using the encrypted account configuration, without hierarchy expansion; this keeps provider credentials server-side and device results company-scoped.
 - Restore primary portal roles with an email-verified Auth lifecycle trigger, never polling; permit role cascade cleanup only after the parent Auth account is gone so account recreation remains possible.
+- Complete company onboarding through one verified caller-scoped database RPC with domain/VAT locks; this prevents duplicate companies and cross-company reassignment while preserving existing SoftOne inserts.
+- Gate customer portal content before WatchGuard onboarding until validated company details are complete; global administrators remain unbound and can manage company details separately.
