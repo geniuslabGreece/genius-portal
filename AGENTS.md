@@ -8,3 +8,4 @@
 - Use a shared lazy caller-scoped MCP database factory with public-key fallbacks; this preserves RLS in both Cloud and self-hosted runtimes.
 - Canonicalize local authentication return paths once and wait for session hydration before navigation; this preserves consent across login and registration without external redirects.
 - Fetch WatchGuard devices through the customer-authorized connection function using the encrypted account configuration, without hierarchy expansion; this keeps provider credentials server-side and device results company-scoped.
+- Restore primary portal roles with an email-verified Auth lifecycle trigger, never polling; permit role cascade cleanup only after the parent Auth account is gone so account recreation remains possible.

@@ -36,6 +36,13 @@
       "when": 1795684761106,
       "tag": "0004_customer_watchguard_connections",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796693250301,
+      "tag": "0005_restore_primary_admins_on_verified_signup",
+      "breakpoints": true
     }
   ]
 }
