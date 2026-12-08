@@ -19,7 +19,7 @@ export type Database = {
           created_at: string
           custom_api_key: string | null
           custom_base_url: string | null
-          enabled_tools: Json
+          enabled_tools: NonNullable<Json>
           extra_context: string | null
           id: string
           model: string
@@ -29,11 +29,12 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custom_api_key?: string | null
           custom_base_url?: string | null
-          enabled_tools?: Json
+          enabled_tools?: NonNullable<Json>
           extra_context?: string | null
           id?: string
           model?: string
@@ -47,7 +48,7 @@ export type Database = {
           created_at?: string
           custom_api_key?: string | null
           custom_base_url?: string | null
-          enabled_tools?: Json
+          enabled_tools?: NonNullable<Json>
           extra_context?: string | null
           id?: string
           model?: string
@@ -76,6 +77,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contract_number: string
           created_at?: string
@@ -142,6 +144,7 @@ export type Database = {
           registration_datetime: string | null
           trust_type: string | null
         }
+        ComputedFields: never
         Insert: {
           account_enabled?: boolean | null
           approximate_last_sign_in?: string | null
@@ -198,6 +201,7 @@ export type Database = {
           security_enabled: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           azure_group_id: string
           created_at?: string
@@ -249,6 +253,7 @@ export type Database = {
           sku_id: string
           sku_part_number: string | null
         }
+        ComputedFields: never
         Insert: {
           applies_to?: string | null
           capability_status?: string | null
@@ -290,6 +295,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           azure_group_id: string
           azure_group_name?: string | null
@@ -333,6 +339,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           client_secret_enc?: string | null
@@ -382,6 +389,7 @@ export type Database = {
           triggered_by: string | null
           users_synced: number | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           copilot_synced?: number | null
@@ -425,6 +433,7 @@ export type Database = {
           mail: string | null
           user_principal_name: string | null
         }
+        ComputedFields: never
         Insert: {
           account_enabled?: boolean | null
           azure_group_ids?: string[] | null
@@ -480,6 +489,7 @@ export type Database = {
           user_principal_name: string
           word_copilot_last_activity: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_sku?: string | null
           copilot_chat_last_activity?: string | null
@@ -529,6 +539,7 @@ export type Database = {
           domain: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -560,6 +571,7 @@ export type Database = {
           region: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           credentials_enc: string
           customer_id: string
@@ -604,6 +616,7 @@ export type Database = {
           updated_at: string
           vat_number: string | null
         }
+        ComputedFields: never
         Insert: {
           account_manager_email?: string | null
           account_manager_name?: string | null
@@ -663,6 +676,7 @@ export type Database = {
           smtp_username: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -720,6 +734,7 @@ export type Database = {
           title: string
           type: Database["public"]["Enums"]["notification_type"]
         }
+        ComputedFields: never
         Insert: {
           body: string
           contract_id?: string | null
@@ -769,6 +784,7 @@ export type Database = {
           updated_at: string
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["product_category"]
           created_at?: string
@@ -804,6 +820,7 @@ export type Database = {
           provider: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -856,6 +873,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           app_id?: string | null
           branch?: string | null
@@ -913,6 +931,7 @@ export type Database = {
           status: string
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           contracts_synced?: number | null
           created_at?: string
@@ -947,6 +966,7 @@ export type Database = {
           notify_email: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           department: Database["public"]["Enums"]["ticket_department"]
           description?: string | null
@@ -973,6 +993,7 @@ export type Database = {
           is_internal: boolean
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           author_type: Database["public"]["Enums"]["ticket_message_author"]
           author_user_id?: string | null
@@ -1024,6 +1045,7 @@ export type Database = {
           title: string | null
           web_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -1102,6 +1124,7 @@ export type Database = {
           ticket_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_chat_summary?: string | null
           assigned_to?: string | null
@@ -1143,6 +1166,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -1164,6 +1188,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1183,7 +1208,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_user_customer_id: { Args: never; Returns: string }
+      current_user_customer_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
