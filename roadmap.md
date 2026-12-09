@@ -22,5 +22,5 @@
 - [ ] Verify live WatchGuard device retrieval (blocked: a valid company connection and WatchGuard Account ID must be entered in the portal).
 # Company registration and customer cleanup
 - [ ] Keep only the five requested companies (blocked until gastarde/davou are identified; verify exact deletion scope first).
-- [ ] Add verified corporate-domain company registration and mandatory company details, with optional ERP/serial/WatchGuard number.
-- [ ] Preserve internal SoftOne synchronization and verify onboarding rules and signed-in save/read-back.
+- [x] Add verified corporate-domain company registration and mandatory company details, with optional ERP/serial/WatchGuard number.
+- [ ] Verify company onboarding in the signed-in preview with a real corporate account (SoftOne sync code unchanged).
