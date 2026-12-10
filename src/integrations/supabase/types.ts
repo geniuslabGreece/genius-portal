@@ -1244,6 +1244,10 @@ export type Database = {
         Returns: boolean
       }
       is_generic_email_domain: { Args: { _domain: string }; Returns: boolean }
+      is_primary_portal_admin_email: {
+        Args: { _email: string }
+        Returns: boolean
+      }
       match_customer_for_domain: { Args: { _domain: string }; Returns: string }
       user_has_customer_access: {
         Args: { _customer_id: string; _user_id: string }

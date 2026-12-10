@@ -50,6 +50,13 @@
       "when": 1796703059344,
       "tag": "0006_company_domain_registration",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796885790989,
+      "tag": "0007_add_marina_primary_admin",
+      "breakpoints": true
     }
   ]
 }
